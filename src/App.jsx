@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import Home from './pages/Home.jsx';
 import Lessons from './pages/Lessons.jsx';
@@ -10,11 +10,29 @@ import Tests from './pages/Tests.jsx';
 import TestDetail from './pages/TestDetail.jsx';
 import Progress from './pages/Progress.jsx';
 import About from './pages/About.jsx';
+import Login from './pages/Login.jsx';
+import { useUser } from './hooks/useUser.js';
+
+function RequireAuth({ children }) {
+  const { user } = useUser();
+  const location = useLocation();
+  if (!user) {
+    return <Navigate to="/kirish" state={{ from: location.pathname }} replace />;
+  }
+  return children;
+}
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route path="/kirish" element={<Login />} />
+      <Route
+        element={
+          <RequireAuth>
+            <Layout />
+          </RequireAuth>
+        }
+      >
         <Route path="/" element={<Home />} />
         <Route path="/darslar" element={<Lessons />} />
         <Route path="/darslar/:id" element={<LessonDetail />} />

@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Home,
   BookOpen,
@@ -6,9 +6,11 @@ import {
   Code2,
   CheckSquare,
   BarChart3,
-  Info
+  Info,
+  LogOut
 } from 'lucide-react';
 import { useProgress } from '../hooks/useProgress.js';
+import { useUser } from '../hooks/useUser.js';
 
 const ICON_PROPS = { size: 16, strokeWidth: 1.5 };
 
@@ -22,8 +24,23 @@ const NAV = [
   { to: '/metodika', label: 'Metodika konsepsiyasi', icon: Info }
 ];
 
+function initials(name) {
+  if (!name) return '?';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts[1]?.[0] || '')).toUpperCase();
+}
+
 export default function Sidebar({ open, onClose }) {
   const { points } = useProgress();
+  const { user, logout } = useUser();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    if (confirm("Tizimdan chiqishni tasdiqlaysizmi?")) {
+      logout();
+      navigate('/kirish', { replace: true });
+    }
+  };
 
   return (
     <aside className={`sidebar${open ? ' open' : ''}`}>
@@ -53,11 +70,21 @@ export default function Sidebar({ open, onClose }) {
 
       <div className="sidebar-footer">
         <div className="user-card">
-          <div className="user-avatar">T</div>
+          <div className="user-avatar">{initials(user?.name)}</div>
           <div className="user-meta">
-            <div className="user-name">Talaba</div>
-            <div className="user-stat">{points} ball</div>
+            <div className="user-name">{user?.name || 'Talaba'}</div>
+            <div className="user-stat">
+              {user?.group ? `${user.group} · ` : ''}{points} ball
+            </div>
           </div>
+          <button
+            className="user-logout"
+            onClick={handleLogout}
+            aria-label="Chiqish"
+            title="Chiqish"
+          >
+            <LogOut size={14} strokeWidth={1.5} />
+          </button>
         </div>
       </div>
     </aside>
