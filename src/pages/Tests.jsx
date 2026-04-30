@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HelpCircle, Check } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import { tests } from '../data/tests.js';
 import { useProgress } from '../hooks/useProgress.js';
 
@@ -28,15 +28,9 @@ export default function Tests() {
               className="module-card"
             >
               <div className="module-card-head">
-                <span className="module-num">TEST</span>
+                <span className="module-num">Test</span>
                 <span className={`module-status${result ? ' done' : ''}`}>
-                  {result ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <Check size={11} strokeWidth={2} /> {result.score}/{result.total}
-                    </span>
-                  ) : (
-                    'Topshirilmagan'
-                  )}
+                  {result ? `${result.score}/${result.total}` : 'Topshirilmagan'}
                 </span>
               </div>
               <h3>{t.title}</h3>

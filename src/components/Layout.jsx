@@ -1,10 +1,17 @@
-import { useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar.jsx';
+import Topbar from './Topbar.jsx';
 import { Menu } from 'lucide-react';
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpen(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname]);
 
   return (
     <div className="app">
@@ -17,6 +24,7 @@ export default function Layout() {
       </button>
       <Sidebar open={open} onClose={() => setOpen(false)} />
       <main className="main">
+        <Topbar />
         <Outlet />
       </main>
     </div>

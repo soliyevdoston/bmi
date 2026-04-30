@@ -19,7 +19,7 @@ const NAV = [
   { to: '/muharrir', label: 'Kod muharriri', icon: Code2 },
   { to: '/testlar', label: 'Testlar', icon: CheckSquare },
   { to: '/statistika', label: 'Statistika', icon: BarChart3 },
-  { to: '/metodika', label: 'Metodika', icon: Info }
+  { to: '/metodika', label: 'Metodika konsepsiyasi', icon: Info }
 ];
 
 export default function Sidebar({ open, onClose }) {

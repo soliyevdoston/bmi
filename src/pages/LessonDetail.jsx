@@ -1,6 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { ChevronLeft, Check, ArrowRight, AlertCircle } from 'lucide-react';
-import { getLessonById } from '../data/lessons.js';
+import { ChevronLeft, ChevronRight, Check, ArrowRight, AlertCircle } from 'lucide-react';
+import { lessons, getLessonById } from '../data/lessons.js';
 import { useProgress } from '../hooks/useProgress.js';
 
 const ICON = { size: 14, strokeWidth: 1.5 };
@@ -13,6 +13,9 @@ export default function LessonDetail() {
   if (!lesson) return <Navigate to="/darslar" replace />;
 
   const done = completedLessons.includes(lesson.id);
+  const idx = lessons.findIndex((l) => l.id === lesson.id);
+  const prev = idx > 0 ? lessons[idx - 1] : null;
+  const next = idx < lessons.length - 1 ? lessons[idx + 1] : null;
 
   return (
     <div className="page">
@@ -138,7 +141,7 @@ export default function LessonDetail() {
           </ul>
         </section>
 
-        <div style={{ display: 'flex', gap: 10, paddingTop: 16, borderTop: '1px solid var(--border)' }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', paddingTop: 16, borderTop: '1px solid var(--border)' }}>
           {!done && (
             <button
               className="btn btn-primary"
@@ -152,6 +155,27 @@ export default function LessonDetail() {
             <ArrowRight size={16} strokeWidth={1.5} />
           </Link>
         </div>
+
+        <nav className="lesson-nav">
+          {prev ? (
+            <Link to={`/darslar/${prev.id}`} className="lesson-nav-item">
+              <ChevronLeft size={14} strokeWidth={1.5} />
+              <div>
+                <div className="lesson-nav-label">Oldingi modul</div>
+                <div className="lesson-nav-title">{prev.title}</div>
+              </div>
+            </Link>
+          ) : <div />}
+          {next ? (
+            <Link to={`/darslar/${next.id}`} className="lesson-nav-item lesson-nav-next">
+              <div>
+                <div className="lesson-nav-label">Keyingi modul</div>
+                <div className="lesson-nav-title">{next.title}</div>
+              </div>
+              <ChevronRight size={14} strokeWidth={1.5} />
+            </Link>
+          ) : <div />}
+        </nav>
       </article>
     </div>
   );

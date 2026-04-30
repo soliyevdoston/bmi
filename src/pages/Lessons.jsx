@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, BarChart2, Check } from 'lucide-react';
+import { Clock, BarChart2 } from 'lucide-react';
 import { lessons } from '../data/lessons.js';
 import { useProgress } from '../hooks/useProgress.js';
 
@@ -28,15 +28,9 @@ export default function Lessons() {
               className="module-card"
             >
               <div className="module-card-head">
-                <span className="module-num">MODUL {lesson.number}</span>
+                <span className="module-num">Modul {lesson.number}</span>
                 <span className={`module-status${done ? ' done' : ''}`}>
-                  {done ? (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                      <Check size={11} strokeWidth={2} /> Yakunlandi
-                    </span>
-                  ) : (
-                    'Boshlanmagan'
-                  )}
+                  {done ? 'Yakunlandi' : 'Boshlanmagan'}
                 </span>
               </div>
               <h3>{lesson.title}</h3>

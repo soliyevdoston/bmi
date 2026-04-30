@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Play, RotateCcw, Save } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
 
@@ -64,17 +64,14 @@ ${js}
 export default function Editor() {
   const [code, setCode] = useLocalStorage('webmuammo:editor', TEMPLATES.empty);
   const [tab, setTab] = useState('html');
-  const [srcDoc, setSrcDoc] = useState('');
+  const [srcDoc, setSrcDoc] = useState(() => buildSrcDoc(code));
   const [toast, setToast] = useState('');
   const toastRef = useRef(null);
 
-  // Auto-run on mount and when run is triggered
-  useEffect(() => {
+  const run = () => {
     setSrcDoc(buildSrcDoc(code));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const run = () => setSrcDoc(buildSrcDoc(code));
+    showToast("Ishga tushirildi");
+  };
 
   const reset = () => {
     if (confirm("Kod tozalansinmi?")) {
